@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background-color: #f4f4f4; 
+            margin: 0; 
+            padding: 10px;
+            overflow-x: hidden;
+        }
+        .container { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h4 { margin: 0 0 10px 0; color: #d32f2f; text-align: center; font-size: 16px; }
+        .group { margin-bottom: 15px; }
+        label { font-size: 12px; font-weight: 600; color: #555; display: block; margin-bottom: 4px; }
+        input { 
+            width: 100%; padding: 12px; border: 1px solid #ccc; 
+            border-radius: 8px; font-size: 14px; margin-bottom: 5px;
+        }
+        .btn-row { display: flex; gap: 5px; }
+        button { 
+            padding: 10px; border: none; border-radius: 8px; 
+            font-weight: bold; cursor: pointer; flex: 1; font-size: 13px;
+        }
+        .btn-paste { background-color: #e0e0e0; color: #333; }
+        .btn-clear { background-color: #ffcdd2; color: #d32f2f; flex: 0.3; }
+        .btn-maps { background-color: #d32f2f; color: white; width: 100%; margin-top: 5px; padding: 15px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h4>Nova Rota</h4>
+    
+    <div class="group">
+        <label>Coleta:</label>
+        <input type="text" id="coleta" placeholder="Endereço de retirada">
+        <div class="btn-row">
+            <button class="btn-paste" onclick="colar('coleta')">📥 Colar</button>
+            <button class="btn-clear" onclick="limpar('coleta')">X</button>
+        </div>
+    </div>
+
+    <div class="group">
+        <label>Entrega:</label>
+        <input type="text" id="entrega" placeholder="Endereço de destino">
+        <div class="btn-row">
+            <button class="btn-paste" onclick="colar('entrega')">📥 Colar</button>
+            <button class="btn-clear" onclick="limpar('entrega')">X</button>
+        </div>
+    </div>
+
+    <button class="btn-maps" onclick="abrirMaps()">🚀 TRAÇAR ROTA</button>
+</div>
+
+<script>
+    async function colar(id) {
+        try {
+            const texto = await navigator.clipboard.readText();
+            document.getElementById(id).value = texto;
+        } catch (e) {
+            alert("Permissão negada. Cole manualmente no campo.");
+        }
+    }
+
+    function limpar(id) {
+        document.getElementById(id).value = '';
+    }
+
+    function abrirMaps() {
+        const c = document.getElementById('coleta').value;
+        const e = document.getElementById('entrega').value;
+        if(!c || !e) { alert("Preencha os dois endereços!"); return; }
+        
+        const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(c)}&destination=${encodeURIComponent(e)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
